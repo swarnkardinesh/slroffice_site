@@ -119,7 +119,7 @@ function buildData(rows){
     const pl=num(g('pl'));if(!pl&&!num(g('cm')))continue;
     const t=g('t')||'—';let pnraw=g('pn');pnraw=pnraw?pnraw.trim():'';const pn=(!pnraw||pnraw==='-'||pnraw==='--')?NA:pnraw;
     const p1=num(g('p1')),p7=num(g('p7'));
-    out.push({n,l:g('l'),t,s:g('s')||'—',c:g('c')||'—',pn,h:g('h')||'—',m:maskMob(g('m')),pk:g('pk')||(t+'|'+pn),pl,b:num(g('b')),i:num(g('i')),v:num(g('v')),sb:num(g('sb')),pr:num(g('pr')),cm:num(g('cm')),p1,p7,di:0,dv:0,ds:0,dp:0,dc:p1,a:[0,0,0,0,p1],e:[0,0,0,0,p7]})}
+    out.push({n,l:g('l'),t,s:g('s')||'—',c:g('c')||'—',pn,h:g('h')||'—',m:maskMob(g('m')),mf:g('m').trim()||'-',pk:g('pk')||(t+'|'+pn),pl,b:num(g('b')),i:num(g('i')),v:num(g('v')),sb:num(g('sb')),pr:num(g('pr')),cm:num(g('cm')),p1,p7,di:0,dv:0,ds:0,dp:0,dc:p1,a:[0,0,0,0,p1],e:[0,0,0,0,p7]})}
   return{out,hasP:m.p1!=null&&m.p7!=null}}
 const STAMP=/last\s*(sync|synced|update|updated|refresh|refreshed)|updated\s*(on|at)|sync(ed)?\s*(time|on|at)|अंतिम\s*(अपडेट|सिंक)|अपडेट\s*(समय|तिथि)/i,DTV=/\d{1,4}[-\/.]\d{1,2}[-\/.]\d{1,4}|\d{1,2}:\d{2}/;
 function findStamp(rows){
@@ -265,12 +265,12 @@ async function exportPDF(){
 const cls=p=>p<1?'lo':p<5?'mi':'hi',DK={i:'di',v:'dv',sb:'ds',pr:'dp',cm:'dc'},SDK=new Set(Object.values(DK));
 const sg=(n,c)=>n?`<span class="dd ${n>0?(c||'up'):'dn'}">${n>0?'+':'−'}${nf(Math.abs(n))}</span>`:'<span class="dz">0</span>',bd=(n,c)=>n?`<sup class="d ${n>0?(c||'up'):'dn'}">${n>0?'+':'−'}${nf(Math.abs(n))}</sup>`:'';
 const fin=g=>{g.pend=g.pl-g.cm;g.pct=pf(g.cm,g.pl);g.oc=g.cm-g.dc;g.opct=pf(g.oc,g.pl);g.dpct=g.pct-g.opct;return g};
-function grp(rows,kf,nm){const m=new Map();rows.forEach(r=>{const k=kf(r);let g=m.get(k);if(!g){g={k:nm?nm(r):k,vil:0,vnl:[],pns:new Set,mbs:new Set,mob:r.m,teh:new Set,hal:new Set};NF.forEach(f=>g[f]=0);m.set(k,g)}g.vil++;g.vnl.push(r.n);g.pns.add(r.pn);g.mbs.add(r.m);NF.forEach(f=>g[f]+=r[f]);g.teh.add(r.t);g.hal.add(r.h)});return[...m.values()].map(g=>fin({...g,vn:g.vnl.join(', '),pnm:[...g.pns].join(', '),mbn:[...g.mbs].join(', '),teh:[...g.teh].join(', '),hal:[...g.hal].join(', ')}))}
+function grp(rows,kf,nm){const m=new Map();rows.forEach(r=>{const k=kf(r);let g=m.get(k);if(!g){g={k:nm?nm(r):k,vil:0,vnl:[],pns:new Set,mbs:new Set,mfs:new Set,mob:r.m,mobF:r.mf,teh:new Set,hal:new Set};NF.forEach(f=>g[f]=0);m.set(k,g)}g.vil++;g.vnl.push(r.n);g.pns.add(r.pn);g.mbs.add(r.m);g.mfs.add(r.mf);NF.forEach(f=>g[f]+=r[f]);g.teh.add(r.t);g.hal.add(r.h)});return[...m.values()].map(g=>fin({...g,vn:g.vnl.join(', '),pnm:[...g.pns].join(', '),mbn:[...g.mbs].join(', '),mfn:[...g.mfs].join(', '),teh:[...g.teh].join(', '),hal:[...g.hal].join(', ')}))}
 function cell(r,f,t,id){const pg=id.startsWith('pg');
 if(f=='p1'||f=='p7')return`<td>${sg(r[f],'g')}</td>`;
 if(f=='pct')return`<td><span class="pc ${cls(r.pct)}">${pt(r.pct)}</span></td>`;
 if(f=='opct')return`<td>${pt(r.opct)}</td>`;if(SDK.has(f))return`<td>${f=='dc'?sg(r[f],'g'):''}</td>`;
-if(t=='t'){const v=r[f];return f=='st'?`<td class="l"><span class="sc ${v=='Not started'?'lo':v.startsWith('Started')?'mi':'hi'}">${v}</span></td>`:`<td class="l${f=='c'||f=='vn'||f=='pnm'||f=='hal'||(f=='k'&&id=='court')?' w2':''}">${esc(f=='c'||(f=='k'&&id=='court')?cs(v):v)}</td>`}
+if(t=='t'){let v=r[f];if(EXP){if(f=='m')v=r.mf;else if(f=='mob')v=r.mobF;else if(f=='mbn')v=r.mfn}return f=='st'?`<td class="l"><span class="sc ${v=='Not started'?'lo':v.startsWith('Started')?'mi':'hi'}">${v}</span></td>`:`<td class="l${f=='c'||f=='vn'||f=='pnm'||f=='hal'||(f=='k'&&id=='court')?' w2':''}">${esc(f=='c'||(f=='k'&&id=='court')?cs(v):v)}</td>`}
 return`<td>${nf(r[f])}</td>`}
 const totRow=(a,cols,id)=>{const X={vil:0};NF.forEach(f=>X[f]=0);a.forEach(r=>{X.vil+=r.vil||0;NF.forEach(f=>X[f]+=r[f])});fin(X);return'<tr class="tot"><td></td>'+cols.map(([f,l,t],j)=>j==0?`<td class="l">Total (${nf(a.length)})</td>`:t=='t'?'<td></td>':cell(X,f,t,id)).join('')+'</tr>'};
 function tbl(id,rows,cols,limit,def){const s=sort[id]||def||{k:'pct',d:1},a=[...rows].sort((x,y)=>{const p=x[s.k],q=y[s.k];return(typeof p=='number'?p-q:String(p).localeCompare(String(q),'hi'))*s.d||y.pl-x.pl}),sh=limit?a.slice(0,lim):a;
