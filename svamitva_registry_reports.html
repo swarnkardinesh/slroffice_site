@@ -3,369 +3,424 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>भू-संसाधन प्रबंधन शिवपुरी | Svamitva Registry Reports</title>
+  <title>Svamitva Registry Reports</title>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Noto Sans Devanagari & Plus Jakarta Sans -->
+  <!-- Google Fonts with fast system fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans Devanagari"', '"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              950: '#071526',
-              900: '#0c2340',
-              800: '#13345e',
-              700: '#1b477d',
-            },
-            teal: {
-              600: '#0d7377',
-              700: '#09575a',
-            }
-          },
-          boxShadow: {
-            'card': '0 4px 20px -2px rgba(12, 35, 64, 0.06), 0 2px 6px -1px rgba(12, 35, 64, 0.04)',
-            'card-hover': '0 20px 32px -8px rgba(12, 35, 64, 0.14), 0 6px 14px -4px rgba(12, 35, 64, 0.06)',
-          }
-        }
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: transparent;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    /* Compact wrapper tailored for Google Sites iframe embed */
+    .embed-wrapper {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 14px 16px;
+    }
+
+    @media (min-width: 640px) {
+      .embed-wrapper {
+        padding: 16px 20px 20px;
       }
     }
-  </script>
-</head>
-<body class="min-h-screen flex flex-col bg-[#f4f7fa] text-slate-800 font-sans antialiased selection:bg-navy-800 selection:text-white">
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-    <!-- Subtle Top Accent Line -->
-    <div class="h-1 w-full bg-gradient-to-r from-navy-900 via-teal-600 to-sky-600"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
-
-        <!-- Left: Portal Emblem & Title -->
-        <a href="https://sites.google.com/view/slrshivpuri" 
-           class="flex items-center gap-3 sm:gap-3.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-700 rounded-xl p-1 -ml-1">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-navy-900 to-navy-700 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200 shrink-0">
-            <!-- Geometric Land & Survey Emblem -->
-            <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2L2 7l10 5 10-5-10-5z" />
-              <path d="M2 17l10 5 10-5" />
-              <path d="M2 12l10 5 10-5" />
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-lg sm:text-xl lg:text-[22px] font-bold text-navy-950 tracking-tight leading-tight group-hover:text-teal-700 transition-colors">
-              भू-संसाधन प्रबंधन शिवपुरी
-            </h1>
-            <p class="text-[11px] sm:text-xs font-medium text-slate-500 tracking-wide">
-              कार्यालय कलेक्टर (भू-अभिलेख), जिला शिवपुरी (म.प्र.)
-            </p>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-2 lg:gap-3" aria-label="Main Navigation">
-          <a href="https://sites.google.com/view/slrshivpuri" 
-             class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100/80 transition-all duration-150">
-            Home
-          </a>
-          <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports" 
-             aria-current="page"
-             class="px-4 py-2.5 rounded-xl text-sm font-bold text-navy-900 bg-sky-50/90 border border-sky-200/80 shadow-2xs flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-teal-600"></span>
-            Svamitva Registry Reports
-          </a>
-        </nav>
-
-        <!-- Mobile Menu Toggle -->
-        <div class="flex md:hidden">
-          <button id="mobile-menu-btn"
-                  type="button"
-                  aria-controls="mobile-menu"
-                  aria-expanded="false"
-                  class="inline-flex items-center justify-center p-2.5 rounded-xl text-slate-700 hover:text-navy-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy-700 transition-colors">
-            <span class="sr-only">मेनू खोलें</span>
-            <svg id="icon-open" class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-            </svg>
-            <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/80 bg-white px-4 pt-3 pb-4 space-y-2 shadow-lg">
-      <a href="https://sites.google.com/view/slrshivpuri" 
-         class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:text-navy-900 hover:bg-slate-50 transition-colors">
-        Home
-      </a>
-      <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports" 
-         aria-current="page"
-         class="flex items-center justify-between px-4 py-3 rounded-xl text-base font-bold text-navy-900 bg-sky-50 border border-sky-200/80">
-        <span>Svamitva Registry Reports</span>
-        <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
-      </a>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1">
-    <!-- Hero / Page Title Section -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white">
-      <!-- Subtle Decorative Background Grid & Glow -->
-      <div class="absolute inset-0 opacity-10 pointer-events-none"
-           style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
-      <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-teal-500/20 blur-3xl pointer-events-none"></div>
-      <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-sky-500/15 blur-3xl pointer-events-none"></div>
-
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-12">
-        <div class="max-w-3xl">
-          <nav class="flex items-center gap-2 text-xs sm:text-sm text-sky-200/80 mb-3" aria-label="Breadcrumb">
-            <a href="https://sites.google.com/view/slrshivpuri" class="hover:text-white transition-colors">Home</a>
-            <span>/</span>
-            <span class="text-white font-medium">Svamitva Registry Reports</span>
-          </nav>
-          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-            Svamitva Registry Reports
-          </h2>
-          <p class="mt-2.5 text-sm sm:text-base text-slate-200/90 leading-relaxed">
-            कार्यालय कलेक्टर (भू-अभिलेख), जिला शिवपुरी (म.प्र.) — स्वामित्व अभिलेख एवं रजिस्ट्री प्रगति रिपोर्ट पोर्टल
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4-Card Responsive Grid Section -->
-    <section aria-label="Svamitva Report Modules" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 pb-14">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-
-        <!-- Card 1: Svamitva Tehsil-wise (live) -->
-        <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/svamitva-tehsil-wise-live"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="group relative flex flex-col justify-between bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-teal-600 p-6 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
-          <div>
-            <!-- Icon & Live Pill -->
-            <div class="flex items-center justify-between gap-3 mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 border border-teal-100 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition-colors duration-200">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
-                  <line x1="9" y1="3" x2="9" y2="18" />
-                  <line x1="15" y1="6" x2="15" y2="21" />
-                </svg>
-              </div>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span class="relative flex h-2 w-2">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-                </span>
-                Live
-              </span>
-            </div>
-
-            <!-- Card Title & Subtitle -->
-            <h3 class="font-display text-lg sm:text-[19px] font-bold text-navy-950 group-hover:text-teal-700 transition-colors leading-snug">
-              Svamitva Tehsil-wise (live)
-            </h3>
-            <p class="mt-2 text-sm font-medium text-slate-600 leading-relaxed">
-              तहसीलवार लाइव प्रगति रिपोर्ट
-            </p>
-          </div>
-
-          <!-- Action Footer -->
-          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-teal-700 group-hover:text-teal-800">
-            <span>रिपोर्ट देखें</span>
-            <span class="w-8 h-8 rounded-full bg-teal-50 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center transition-all duration-200">
-              <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </span>
-          </div>
-        </a>
-
-        <!-- Card 2: SR Pendency (live) -->
-        <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/sr-pendency-live"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="group relative flex flex-col justify-between bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-amber-500 p-6 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
-          <div>
-            <!-- Icon & Live Pill -->
-            <div class="flex items-center justify-between gap-3 mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-colors duration-200">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <polyline points="12 7 12 12 15 14" />
-                </svg>
-              </div>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span class="relative flex h-2 w-2">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-                </span>
-                Live
-              </span>
-            </div>
-
-            <!-- Card Title & Subtitle -->
-            <h3 class="font-display text-lg sm:text-[19px] font-bold text-navy-950 group-hover:text-amber-700 transition-colors leading-snug">
-              SR Pendency (live)
-            </h3>
-            <p class="mt-2 text-sm font-medium text-slate-600 leading-relaxed">
-              लंबित प्रकरणों की लाइव स्थिति
-            </p>
-          </div>
-
-          <!-- Action Footer -->
-          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-amber-700 group-hover:text-amber-800">
-            <span>रिपोर्ट देखें</span>
-            <span class="w-8 h-8 rounded-full bg-amber-50 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition-all duration-200">
-              <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </span>
-          </div>
-        </a>
-
-        <!-- Card 3: Svamitva Registry Day-wise -->
-        <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/svamitva-registry-day-wise-progress"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="group relative flex flex-col justify-between bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-sky-600 p-6 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600">
-          <div>
-            <!-- Icon & Category Tag -->
-            <div class="flex items-center justify-between gap-3 mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-700 border border-sky-100 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition-colors duration-200">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                  <path d="m9 16 2 2 4-4" />
-                </svg>
-              </div>
-              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-sky-50 text-sky-700 border border-sky-200/80">
-                Day-wise
-              </span>
-            </div>
-
-            <!-- Card Title & Subtitle -->
-            <h3 class="font-display text-lg sm:text-[19px] font-bold text-navy-950 group-hover:text-sky-700 transition-colors leading-snug">
-              Svamitva Registry Day-wise
-            </h3>
-            <p class="mt-2 text-sm font-medium text-slate-600 leading-relaxed">
-              दैनिक प्रगति एवं अद्यतन विवरण
-            </p>
-          </div>
-
-          <!-- Action Footer -->
-          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-sky-700 group-hover:text-sky-800">
-            <span>रिपोर्ट देखें</span>
-            <span class="w-8 h-8 rounded-full bg-sky-50 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center transition-all duration-200">
-              <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </span>
-          </div>
-        </a>
-
-        <!-- Card 4: Search -->
-        <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/search-patwari"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="group relative flex flex-col justify-between bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-indigo-600 p-6 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
-          <div>
-            <!-- Icon & Category Tag -->
-            <div class="flex items-center justify-between gap-3 mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-700 border border-indigo-100 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-200">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-              </div>
-              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-indigo-50 text-indigo-700 border border-indigo-200/80">
-                Directory
-              </span>
-            </div>
-
-            <!-- Card Title & Subtitle -->
-            <h3 class="font-display text-lg sm:text-[19px] font-bold text-navy-950 group-hover:text-indigo-700 transition-colors leading-snug">
-              Search
-            </h3>
-            <p class="mt-2 text-sm font-medium text-slate-600 leading-relaxed">
-              पटवारी एवं ग्रामवार खोज पोर्टल
-            </p>
-          </div>
-
-          <!-- Action Footer -->
-          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-indigo-700 group-hover:text-indigo-800">
-            <span>खोज पोर्टल खोलें</span>
-            <span class="w-8 h-8 rounded-full bg-indigo-50 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center transition-all duration-200">
-              <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </span>
-          </div>
-        </a>
-
-      </div>
-    </section>
-  </main>
-
-  <!-- Minimal Clean Footer -->
-  <footer class="bg-white border-t border-slate-200/90 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-        <p class="text-sm font-semibold text-slate-700">
-          © भू-संसाधन प्रबंधन, जिला शिवपुरी (म.प्र.)
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-slate-500">
-          <a href="https://sites.google.com/view/slrshivpuri" class="hover:text-navy-900 transition-colors">Home</a>
-          <span class="text-slate-300">•</span>
-          <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/svamitva-tehsil-wise-live" target="_blank" rel="noopener noreferrer" class="hover:text-navy-900 transition-colors">Tehsil-wise</a>
-          <span class="text-slate-300">•</span>
-          <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/sr-pendency-live" target="_blank" rel="noopener noreferrer" class="hover:text-navy-900 transition-colors">SR Pendency</a>
-          <span class="text-slate-300">•</span>
-          <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/svamitva-registry-day-wise-progress" target="_blank" rel="noopener noreferrer" class="hover:text-navy-900 transition-colors">Day-wise</a>
-          <span class="text-slate-300">•</span>
-          <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/search-patwari" target="_blank" rel="noopener noreferrer" class="hover:text-navy-900 transition-colors">Search</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Mobile Menu Toggle Script -->
-  <script>
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const iconOpen = document.getElementById('icon-open');
-    const iconClose = document.getElementById('icon-close');
-
-    if (menuBtn && mobileMenu) {
-      menuBtn.addEventListener('click', () => {
-        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
-        menuBtn.setAttribute('aria-expanded', String(!expanded));
-        mobileMenu.classList.toggle('hidden');
-        iconOpen.classList.toggle('hidden');
-        iconClose.classList.toggle('hidden');
-      });
+    /* Responsive Grid: 1 col mobile, 2 cols tablet, 4 cols laptop/PC */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
-  </script>
+
+    @media (min-width: 600px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    /* Report Card Styling */
+    .report-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top-width: 4px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (min-width: 640px) {
+      .report-card {
+        padding: 18px 20px;
+        border-radius: 16px;
+      }
+    }
+
+    .report-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    .report-card:active {
+      transform: translateY(-1px);
+    }
+
+    .report-card:focus-visible {
+      outline: 2px solid #0284c7;
+      outline-offset: 2px;
+    }
+
+    /* Card Top Row: Icon + Badge */
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+      }
+    }
+
+    .icon-box svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* Live & Category Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-live {
+      background-color: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .pulse-dot {
+      position: relative;
+      display: inline-flex;
+      width: 8px;
+      height: 8px;
+    }
+
+    .pulse-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-color: #16a34a;
+      opacity: 0.75;
+      animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: relative;
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #16a34a;
+    }
+
+    .badge-live-amber .pulse-dot::before,
+    .badge-live-amber .pulse-dot::after {
+      background-color: #d97706;
+    }
+
+    @keyframes ping {
+      75%, 100% {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+
+    /* Card Text */
+    .card-title {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+      transition: color 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .card-title {
+        font-size: 18px;
+      }
+    }
+
+    .card-desc {
+      margin-top: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    @media (min-width: 640px) {
+      .card-desc {
+        margin-top: 7px;
+        font-size: 13.5px;
+      }
+    }
+
+    /* Card Action Footer */
+    .card-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    @media (min-width: 640px) {
+      .card-footer {
+        margin-top: 16px;
+        padding-top: 12px;
+      }
+    }
+
+    .arrow-pill {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .report-card:hover .arrow-pill {
+      transform: translateX(2px);
+    }
+
+    /* Theme 1: Deep Teal (#0f766e) */
+    .card-teal { border-top-color: #0f766e; }
+    .card-teal .icon-box { background: #f0fdfa; color: #0f766e; border: 1px solid #ccfbf1; }
+    .card-teal:hover .icon-box { background: #0f766e; color: #ffffff; }
+    .card-teal:hover .card-title { color: #0f766e; }
+    .card-teal .card-footer { color: #0f766e; }
+    .card-teal .arrow-pill { background: #f0fdfa; color: #0f766e; }
+    .card-teal:hover .arrow-pill { background: #0f766e; color: #ffffff; }
+
+    /* Theme 2: Warm Amber (#b45309) */
+    .card-amber { border-top-color: #b45309; }
+    .card-amber .icon-box { background: #fffbeb; color: #b45309; border: 1px solid #fef3c7; }
+    .card-amber:hover .icon-box { background: #b45309; color: #ffffff; }
+    .card-amber:hover .card-title { color: #b45309; }
+    .card-amber .card-footer { color: #b45309; }
+    .card-amber .arrow-pill { background: #fffbeb; color: #b45309; }
+    .card-amber:hover .arrow-pill { background: #b45309; color: #ffffff; }
+
+    /* Theme 3: Royal Blue (#1d4ed8) */
+    .card-blue { border-top-color: #1d4ed8; }
+    .card-blue .icon-box { background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; }
+    .card-blue:hover .icon-box { background: #1d4ed8; color: #ffffff; }
+    .card-blue:hover .card-title { color: #1d4ed8; }
+    .card-blue .card-footer { color: #1d4ed8; }
+    .card-blue .arrow-pill { background: #eff6ff; color: #1d4ed8; }
+    .card-blue:hover .arrow-pill { background: #1d4ed8; color: #ffffff; }
+
+    /* Theme 4: Indigo (#4338ca) */
+    .card-indigo { border-top-color: #4338ca; }
+    .card-indigo .icon-box { background: #eef2ff; color: #4338ca; border: 1px solid #e0e7ff; }
+    .card-indigo:hover .icon-box { background: #4338ca; color: #ffffff; }
+    .card-indigo:hover .card-title { color: #4338ca; }
+    .card-indigo .card-footer { color: #4338ca; }
+    .card-indigo .arrow-pill { background: #eef2ff; color: #4338ca; }
+    .card-indigo:hover .arrow-pill { background: #4338ca; color: #ffffff; }
+  </style>
+</head>
+<body>
+  <main class="embed-wrapper" aria-label="Svamitva Registry Reports">
+    <div class="cards-grid">
+
+      <!-- 1. Svamitva Tehsil-wise (live) -->
+      <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/svamitva-tehsil-wise-live"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="report-card card-teal">
+        <div>
+          <div class="card-header">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                <line x1="9" y1="3" x2="9" y2="18" />
+                <line x1="15" y1="6" x2="15" y2="21" />
+              </svg>
+            </span>
+            <span class="badge badge-live">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              LIVE
+            </span>
+          </div>
+          <h2 class="card-title">Svamitva Tehsil-wise (live)</h2>
+          <p class="card-desc">तहसीलवार स्वामित्व रजिस्ट्री की लाइव प्रगति रिपोर्ट</p>
+        </div>
+        <div class="card-footer">
+          <span>Open Report &rarr;</span>
+          <span class="arrow-pill" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 2. SR Pendency (live) -->
+      <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/sr-pendency-live"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="report-card card-amber">
+        <div>
+          <div class="card-header">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 14" />
+              </svg>
+            </span>
+            <span class="badge badge-live badge-live-amber">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              LIVE
+            </span>
+          </div>
+          <h2 class="card-title">SR Pendency (live)</h2>
+          <p class="card-desc">लंबित स्वामित्व रजिस्ट्री (SR Pendency) का लाइव विवरण</p>
+        </div>
+        <div class="card-footer">
+          <span>Open Report &rarr;</span>
+          <span class="arrow-pill" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 3. Svamitva Registry Day-wise -->
+      <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/svamitva-registry-day-wise-progress"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="report-card card-blue">
+        <div>
+          <div class="card-header">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <path d="m9 16 2 2 4-4" />
+              </svg>
+            </span>
+          </div>
+          <h2 class="card-title">Svamitva Registry Day-wise</h2>
+          <p class="card-desc">दिनांकवार (Day-wise) स्वामित्व रजिस्ट्री प्रगति विश्लेषण</p>
+        </div>
+        <div class="card-footer">
+          <span>Open Report &rarr;</span>
+          <span class="arrow-pill" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 4. Search -->
+      <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/search-patwari"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="report-card card-indigo">
+        <div>
+          <div class="card-header">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </span>
+          </div>
+          <h2 class="card-title">Search</h2>
+          <p class="card-desc">पटवारी एवं ग्रामवार स्वामित्व जानकारी खोजें</p>
+        </div>
+        <div class="card-footer">
+          <span>Open Search &rarr;</span>
+          <span class="arrow-pill" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </main>
 </body>
 </html>
