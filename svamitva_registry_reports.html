@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Svamitva Registry Reports</title>
 
-  <!-- Fast Google Fonts with crisp system fallbacks -->
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    /* Reset & Natural Height for Google Sites Embed */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -20,15 +21,15 @@
     html, body {
       height: auto;
       background: transparent;
-      font-family: 'Noto Sans Devanagari', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #0f172a;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.4;
+      line-height: 1.35;
       overflow-x: hidden;
     }
 
-    /* Ultra-compact container for Google Sites iframe embed */
-    .embed-container {
+    /* Compact Wrapper */
+    .embed-wrapper {
       width: 100%;
       max-width: 1240px;
       margin: 0 auto;
@@ -40,7 +41,7 @@
     .cards-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
     @media (min-width: 600px) {
@@ -57,7 +58,7 @@
       }
     }
 
-    /* Clean Government-Grade Card */
+    /* Report Card Base Styling */
     .report-card {
       display: flex;
       flex-direction: column;
@@ -66,19 +67,12 @@
       border: 1px solid #e2e8f0;
       border-top-width: 4px;
       border-radius: 14px;
-      padding: 16px;
+      padding: 16px 18px;
       text-decoration: none;
       color: inherit;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       -webkit-tap-highlight-color: transparent;
-    }
-
-    @media (min-width: 640px) {
-      .report-card {
-        padding: 18px 20px;
-        border-radius: 16px;
-      }
     }
 
     .report-card:hover {
@@ -87,7 +81,7 @@
     }
 
     .report-card:active {
-      transform: translateY(-1px);
+      transform: scale(0.99);
     }
 
     .report-card:focus-visible {
@@ -95,19 +89,19 @@
       outline-offset: 2px;
     }
 
-    /* Card Top Row */
+    /* Card Top Row: Icon + Status Badge */
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -116,19 +110,19 @@
     }
 
     .icon-box svg {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
     }
 
     /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 5px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -153,12 +147,12 @@
       border: 1px solid #c7d2fe;
     }
 
-    /* Pulsing Green Dot */
+    /* Pulsing Green Live Dot */
     .pulse-dot {
       position: relative;
       display: inline-flex;
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
     }
 
     .pulse-dot::before {
@@ -175,8 +169,8 @@
       content: '';
       position: relative;
       display: inline-block;
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background-color: #10b981;
     }
@@ -190,41 +184,42 @@
 
     /* Typography */
     .card-title {
-      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-      font-size: 17px;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      font-size: 16.5px;
       font-weight: 700;
       color: #0f172a;
-      line-height: 1.3;
+      line-height: 1.25;
       transition: color 0.2s ease;
     }
 
     .card-subtitle {
-      margin-top: 6px;
-      font-size: 13.5px;
+      margin-top: 5px;
+      font-size: 13px;
       font-weight: 500;
       color: #475569;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
-    /* Card Action Footer */
+    /* Card Bottom Action Row */
     .card-action {
-      margin-top: 16px;
-      padding-top: 12px;
+      margin-top: 14px;
+      padding-top: 10px;
       border-top: 1px solid #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
     }
 
     .arrow-circle {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -232,8 +227,74 @@
       transform: translateX(3px);
     }
 
-    /* 1. Emerald / Teal Accent */
-    .accent-teal { border-top-color: #0d9488; }
+    /* Compact Horizontal Layout on Small Mobile (< 480px) so all 4 cards fit on 1 screen */
+    @media (max-width: 479px) {
+      .report-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-top-width: 1px;
+        border-left-width: 4px;
+        border-radius: 12px;
+      }
+
+      .card-main {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .card-top {
+        margin-bottom: 0;
+      }
+
+      .badge-desktop {
+        display: none;
+      }
+
+      .mobile-title-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .card-title {
+        font-size: 14.5px;
+      }
+
+      .card-subtitle {
+        margin-top: 2px;
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-action {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+        flex-shrink: 0;
+      }
+
+      .action-label-desktop {
+        display: none;
+      }
+    }
+
+    @media (min-width: 480px) {
+      .badge-mobile {
+        display: none;
+      }
+    }
+
+    /* 1. Teal Accent (#0d9488) */
+    .accent-teal { border-color: #e2e8f0; border-top-color: #0d9488; }
+    @media (max-width: 479px) { .accent-teal { border-top-color: #e2e8f0; border-left-color: #0d9488; } }
     .accent-teal .icon-box { background: #f0fdfa; color: #0d9488; border: 1px solid #ccfbf1; }
     .accent-teal:hover .icon-box { background: #0d9488; color: #ffffff; }
     .accent-teal:hover .card-title { color: #0f766e; }
@@ -241,8 +302,9 @@
     .accent-teal .arrow-circle { background: #f0fdfa; color: #0d9488; }
     .accent-teal:hover .arrow-circle { background: #0d9488; color: #ffffff; }
 
-    /* 2. Amber / Orange Accent */
-    .accent-amber { border-top-color: #ea580c; }
+    /* 2. Amber/Orange Accent (#ea580c) */
+    .accent-amber { border-color: #e2e8f0; border-top-color: #ea580c; }
+    @media (max-width: 479px) { .accent-amber { border-top-color: #e2e8f0; border-left-color: #ea580c; } }
     .accent-amber .icon-box { background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; }
     .accent-amber:hover .icon-box { background: #ea580c; color: #ffffff; }
     .accent-amber:hover .card-title { color: #c2410c; }
@@ -250,8 +312,9 @@
     .accent-amber .arrow-circle { background: #fff7ed; color: #ea580c; }
     .accent-amber:hover .arrow-circle { background: #ea580c; color: #ffffff; }
 
-    /* 3. Sky / Blue Accent */
-    .accent-blue { border-top-color: #0284c7; }
+    /* 3. Blue Accent (#0284c7) */
+    .accent-blue { border-color: #e2e8f0; border-top-color: #0284c7; }
+    @media (max-width: 479px) { .accent-blue { border-top-color: #e2e8f0; border-left-color: #0284c7; } }
     .accent-blue .icon-box { background: #f0f9ff; color: #0284c7; border: 1px solid #e0f2fe; }
     .accent-blue:hover .icon-box { background: #0284c7; color: #ffffff; }
     .accent-blue:hover .card-title { color: #0369a1; }
@@ -259,8 +322,9 @@
     .accent-blue .arrow-circle { background: #f0f9ff; color: #0284c7; }
     .accent-blue:hover .arrow-circle { background: #0284c7; color: #ffffff; }
 
-    /* 4. Indigo / Purple Accent */
-    .accent-indigo { border-top-color: #4f46e5; }
+    /* 4. Indigo Accent (#4f46e5) */
+    .accent-indigo { border-color: #e2e8f0; border-top-color: #4f46e5; }
+    @media (max-width: 479px) { .accent-indigo { border-top-color: #e2e8f0; border-left-color: #4f46e5; } }
     .accent-indigo .icon-box { background: #eef2ff; color: #4f46e5; border: 1px solid #e0e7ff; }
     .accent-indigo:hover .icon-box { background: #4f46e5; color: #ffffff; }
     .accent-indigo:hover .card-title { color: #4338ca; }
@@ -270,15 +334,14 @@
   </style>
 </head>
 <body>
-  <div class="embed-container">
+  <div class="embed-wrapper">
     <div class="cards-grid">
 
       <!-- 1. Svamitva Tehsil-wise (live) -->
       <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/svamitva-tehsil-wise-live"
-         target="_blank"
-         rel="noopener noreferrer"
+         target="_top"
          class="report-card accent-teal">
-        <div>
+        <div class="card-main">
           <div class="card-top">
             <span class="icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -287,18 +350,26 @@
                 <line x1="15" y1="6" x2="15" y2="21" />
               </svg>
             </span>
-            <span class="badge badge-live">
+            <span class="badge badge-live badge-desktop">
               <span class="pulse-dot" aria-hidden="true"></span>
               LIVE
             </span>
           </div>
-          <h2 class="card-title">Svamitva Tehsil-wise (live)</h2>
-          <p class="card-subtitle">तहसीलवार लाइव प्रगति रिपोर्ट</p>
+          <div class="card-text">
+            <div class="mobile-title-row">
+              <h2 class="card-title">Svamitva Tehsil-wise (live)</h2>
+              <span class="badge badge-live badge-mobile">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                LIVE
+              </span>
+            </div>
+            <p class="card-subtitle">तहसीलवार लाइव प्रगति रिपोर्ट</p>
+          </div>
         </div>
         <div class="card-action">
-          <span>रिपोर्ट देखें</span>
+          <span class="action-label-desktop">रिपोर्ट देखें</span>
           <span class="arrow-circle" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
@@ -308,10 +379,9 @@
 
       <!-- 2. SR Pendency (live) -->
       <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/sr-pendency-live"
-         target="_blank"
-         rel="noopener noreferrer"
+         target="_top"
          class="report-card accent-amber">
-        <div>
+        <div class="card-main">
           <div class="card-top">
             <span class="icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -319,18 +389,26 @@
                 <polyline points="12 7 12 12 15 14" />
               </svg>
             </span>
-            <span class="badge badge-live">
+            <span class="badge badge-live badge-desktop">
               <span class="pulse-dot" aria-hidden="true"></span>
               LIVE
             </span>
           </div>
-          <h2 class="card-title">SR Pendency (live)</h2>
-          <p class="card-subtitle">लंबित प्रकरणों की लाइव स्थिति</p>
+          <div class="card-text">
+            <div class="mobile-title-row">
+              <h2 class="card-title">SR Pendency (live)</h2>
+              <span class="badge badge-live badge-mobile">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                LIVE
+              </span>
+            </div>
+            <p class="card-subtitle">लंबित प्रकरणों की लाइव स्थिति</p>
+          </div>
         </div>
         <div class="card-action">
-          <span>रिपोर्ट देखें</span>
+          <span class="action-label-desktop">रिपोर्ट देखें</span>
           <span class="arrow-circle" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
@@ -340,10 +418,9 @@
 
       <!-- 3. Svamitva Registry Day-wise -->
       <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/svamitva-registry-day-wise-progress"
-         target="_blank"
-         rel="noopener noreferrer"
+         target="_top"
          class="report-card accent-blue">
-        <div>
+        <div class="card-main">
           <div class="card-top">
             <span class="icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -354,15 +431,20 @@
                 <path d="m9 16 2 2 4-4" />
               </svg>
             </span>
-            <span class="badge badge-daywise">DAY-WISE</span>
+            <span class="badge badge-daywise badge-desktop">DAY-WISE</span>
           </div>
-          <h2 class="card-title">Svamitva Registry Day-wise</h2>
-          <p class="card-subtitle">दैनिक प्रगति एवं अद्यतन विवरण</p>
+          <div class="card-text">
+            <div class="mobile-title-row">
+              <h2 class="card-title">Svamitva Registry Day-wise</h2>
+              <span class="badge badge-daywise badge-mobile">DAY-WISE</span>
+            </div>
+            <p class="card-subtitle">दैनिक प्रगति एवं अद्यतन विवरण</p>
+          </div>
         </div>
         <div class="card-action">
-          <span>रिपोर्ट देखें</span>
+          <span class="action-label-desktop">रिपोर्ट देखें</span>
           <span class="arrow-circle" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
@@ -372,10 +454,9 @@
 
       <!-- 4. Search -->
       <a href="https://sites.google.com/view/slrshivpuri/svamitva-registry-reports/search-patwari"
-         target="_blank"
-         rel="noopener noreferrer"
+         target="_top"
          class="report-card accent-indigo">
-        <div>
+        <div class="card-main">
           <div class="card-top">
             <span class="icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -383,15 +464,20 @@
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
             </span>
-            <span class="badge badge-directory">DIRECTORY</span>
+            <span class="badge badge-directory badge-desktop">DIRECTORY</span>
           </div>
-          <h2 class="card-title">Search</h2>
-          <p class="card-subtitle">पटवारी एवं ग्रामवार खोज पोर्टल</p>
+          <div class="card-text">
+            <div class="mobile-title-row">
+              <h2 class="card-title">Search</h2>
+              <span class="badge badge-directory badge-mobile">DIRECTORY</span>
+            </div>
+            <p class="card-subtitle">पटवारी एवं ग्रामवार खोज पोर्टल</p>
+          </div>
         </div>
         <div class="card-action">
-          <span>खोज पोर्टल खोलें</span>
+          <span class="action-label-desktop">खोज पोर्टल खोलें</span>
           <span class="arrow-circle" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
